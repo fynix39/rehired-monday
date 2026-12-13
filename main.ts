@@ -31,6 +31,14 @@ function checkLine(line: string): void {
   if (!line.trim()) {
     problems.push("line must not be only white space");
   }
+  // Clean prose only: no double spaces, no stray edge whitespace, and
+  // the sentence must open capitalised and close with a full stop.
+  if (line !== line.trim() || line.includes("  ")) {
+    problems.push("line must not contain leading, trailing, or double spaces");
+  }
+  if (!/^[A-Z]/.test(line) || !line.endsWith(".")) {
+    problems.push("line must start capitalised and end with a full stop");
+  }
   // Every comic beat has to survive composition, in escalating order.
   const order = ["laid off Friday", "rehired Monday", "triple pay", "explain its own work"];
   let cursor = -1;
